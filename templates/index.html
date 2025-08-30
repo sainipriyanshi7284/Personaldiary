@@ -5,43 +5,54 @@
 {% block content %}
 <!-- Hero Section -->
 <div class="hero-section">
-    <div class="container text-center">
-        <h1 class="display-4 mb-3">
-            <i class="fas fa-address-book me-3"></i>
+    <div class="container text-center hero-content">
+        <h1 class="display-3 mb-4 glow-text">
+            <i class="fas fa-address-book me-3 animated-icon"></i>
             My Contact Book
         </h1>
-        <p class="lead">Organize and manage your contacts easily</p>
+        <p class="lead mb-4">Organize and manage your contacts with style</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#contacts" class="btn btn-glass">
+                <i class="fas fa-eye me-2"></i>View Contacts
+            </a>
+            <a href="{{ url_for('add_contact') }}" class="btn btn-glass">
+                <i class="fas fa-plus me-2"></i>Add Contact
+            </a>
+        </div>
     </div>
 </div>
 
 <div class="container">
     <!-- Quick Stats -->
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card bg-primary text-white">
-                <div class="card-body text-center">
-                    <h2 class="card-title">{{ contacts|length }}</h2>
-                    <p class="card-text">Total Contacts</p>
+    <div class="row mb-5" id="contacts">
+        <div class="col-md-4 mb-3">
+            <div class="stat-card text-white">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-users mb-3" style="font-size: 3rem; opacity: 0.8;"></i>
+                    <h2 class="card-title display-4 mb-2 glow-text">{{ contacts|length }}</h2>
+                    <p class="card-text lead">Total Contacts</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card bg-success text-white">
-                <div class="card-body text-center">
-                    <a href="{{ url_for('add_contact') }}" class="btn btn-light btn-sm">
+        <div class="col-md-4 mb-3">
+            <div class="stat-card text-white">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-plus-circle mb-3" style="font-size: 3rem; opacity: 0.8;"></i>
+                    <a href="{{ url_for('add_contact') }}" class="btn btn-glass btn-lg mb-2">
                         <i class="fas fa-plus me-2"></i>Add New
                     </a>
-                    <p class="card-text mt-2">Quick Add</p>
+                    <p class="card-text">Quick Add Contact</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card bg-info text-white">
-                <div class="card-body text-center">
-                    <a href="{{ url_for('search') }}" class="btn btn-light btn-sm">
+        <div class="col-md-4 mb-3">
+            <div class="stat-card text-white">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-search mb-3" style="font-size: 3rem; opacity: 0.8;"></i>
+                    <a href="{{ url_for('search') }}" class="btn btn-glass btn-lg mb-2">
                         <i class="fas fa-search me-2"></i>Search
                     </a>
-                    <p class="card-text mt-2">Find Contacts</p>
+                    <p class="card-text">Find Contacts</p>
                 </div>
             </div>
         </div>
@@ -51,69 +62,71 @@
     {% if contacts %}
         <div class="row">
             <div class="col-12">
-                <h2 class="mb-4">
-                    <i class="fas fa-users me-2"></i>
-                    All Contacts
-                </h2>
-                
-                <!-- Desktop Table View -->
-                <div class="d-none d-md-block">
-                    <div class="table-responsive">
-                        <table class="table table-hover">
-                            <thead>
-                                <tr>
-                                    <th scope="col">
-                                        <i class="fas fa-user me-2"></i>Name
-                                    </th>
-                                    <th scope="col">
-                                        <i class="fas fa-phone me-2"></i>Phone
-                                    </th>
-                                    <th scope="col">
-                                        <i class="fas fa-envelope me-2"></i>Email
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for contact in contacts %}
-                                <tr>
-                                    <td>
-                                        <strong>{{ contact.Name }}</strong>
-                                    </td>
-                                    <td>
-                                        <a href="tel:{{ contact.Phone }}" class="text-decoration-none">
-                                            {{ contact.Phone }}
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <a href="mailto:{{ contact.Email }}" class="text-decoration-none">
-                                            {{ contact.Email }}
-                                        </a>
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
+                <div class="glass-card p-4 mb-4">
+                    <h2 class="mb-4 text-white glow-text">
+                        <i class="fas fa-users me-2 animated-icon"></i>
+                        All Contacts
+                    </h2>
+                    
+                    <!-- Desktop Table View -->
+                    <div class="d-none d-md-block">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">
+                                            <i class="fas fa-user me-2"></i>Name
+                                        </th>
+                                        <th scope="col">
+                                            <i class="fas fa-phone me-2"></i>Phone
+                                        </th>
+                                        <th scope="col">
+                                            <i class="fas fa-envelope me-2"></i>Email
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for contact in contacts %}
+                                    <tr>
+                                        <td>
+                                            <strong class="text-white">{{ contact.Name }}</strong>
+                                        </td>
+                                        <td>
+                                            <a href="tel:{{ contact.Phone }}" class="text-decoration-none text-info">
+                                                <i class="fas fa-phone me-1"></i>{{ contact.Phone }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="mailto:{{ contact.Email }}" class="text-decoration-none text-info">
+                                                <i class="fas fa-envelope me-1"></i>{{ contact.Email }}
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
                 
                 <!-- Mobile Card View -->
                 <div class="d-md-none">
                     {% for contact in contacts %}
-                    <div class="card mb-3 contact-card">
-                        <div class="card-body">
-                            <h5 class="card-title">
+                    <div class="contact-card mb-4">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-white glow-text mb-3">
                                 <i class="fas fa-user me-2"></i>
                                 {{ contact.Name }}
                             </h5>
-                            <p class="card-text mb-2">
-                                <i class="fas fa-phone me-2"></i>
-                                <a href="tel:{{ contact.Phone }}" class="text-decoration-none">
+                            <p class="card-text mb-3">
+                                <i class="fas fa-phone me-2 text-primary"></i>
+                                <a href="tel:{{ contact.Phone }}" class="text-decoration-none text-info">
                                     {{ contact.Phone }}
                                 </a>
                             </p>
                             <p class="card-text">
-                                <i class="fas fa-envelope me-2"></i>
-                                <a href="mailto:{{ contact.Email }}" class="text-decoration-none">
+                                <i class="fas fa-envelope me-2 text-primary"></i>
+                                <a href="mailto:{{ contact.Email }}" class="text-decoration-none text-info">
                                     {{ contact.Email }}
                                 </a>
                             </p>
@@ -125,13 +138,13 @@
         </div>
     {% else %}
         <!-- Empty State -->
-        <div class="text-center py-5">
+        <div class="glass-card text-center p-5">
             <div class="mb-4">
-                <i class="fas fa-address-book" style="font-size: 4rem; opacity: 0.3;"></i>
+                <i class="fas fa-address-book animated-icon" style="font-size: 5rem; color: rgba(255, 255, 255, 0.3);"></i>
             </div>
-            <h3 class="text-muted mb-3">No contacts yet</h3>
-            <p class="text-muted mb-4">Start building your contact book by adding your first contact.</p>
-            <a href="{{ url_for('add_contact') }}" class="btn btn-primary btn-lg">
+            <h3 class="text-white glow-text mb-3">No contacts yet</h3>
+            <p class="text-light mb-4">Start building your contact book by adding your first contact.</p>
+            <a href="{{ url_for('add_contact') }}" class="btn btn-glass btn-lg">
                 <i class="fas fa-plus me-2"></i>
                 Add Your First Contact
             </a>

@@ -3,151 +3,153 @@
 {% block title %}Search Contacts - Contact Book{% endblock %}
 
 {% block content %}
-<div class="container">
-    <!-- Search Header -->
-    <div class="text-center mb-4">
-        <h2>
-            <i class="fas fa-search me-2"></i>
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container text-center hero-content">
+        <h1 class="display-4 mb-4 glow-text">
+            <i class="fas fa-search me-3 animated-icon"></i>
             Search Contacts
-        </h2>
-        <p class="text-muted">Find contacts by name</p>
+        </h1>
+        <p class="lead">Find your contacts quickly and easily</p>
     </div>
+</div>
 
+<div class="container">
     <!-- Search Form -->
-    <div class="row justify-content-center mb-4">
+    <div class="row justify-content-center mb-5">
         <div class="col-md-8 col-lg-6">
-            <div class="card">
-                <div class="card-body">
-                    <form method="POST">
-                        <div class="input-group">
-                            <span class="input-group-text">
-                                <i class="fas fa-search"></i>
-                            </span>
-                            <input 
-                                type="text" 
-                                class="form-control" 
-                                name="query" 
-                                placeholder="Enter name to search..."
-                                value="{{ query }}"
-                                autocomplete="off"
-                                autofocus
-                            >
-                            <button type="submit" class="btn btn-primary">
-                                Search
-                            </button>
-                        </div>
-                        <div class="form-text mt-2">
+            <div class="glass-card p-4">
+                <form method="POST">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-transparent border-0 text-white">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input 
+                            type="text" 
+                            class="form-control form-control-lg border-start-0" 
+                            name="query" 
+                            placeholder="Enter name to search..."
+                            value="{{ query }}"
+                            autocomplete="off"
+                            autofocus
+                        >
+                        <button type="submit" class="btn btn-glass">
+                            <i class="fas fa-search me-2"></i>Search
+                        </button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <small class="text-light">
                             <i class="fas fa-info-circle me-1"></i>
                             Search is case-insensitive and matches partial names
-                        </div>
-                    </form>
-                </div>
+                        </small>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
     <!-- Search Results -->
     {% if query %}
-        <div class="row justify-content-center">
-            <div class="col-12">
-                {% if results %}
-                    <h4 class="mb-3">
-                        <i class="fas fa-list me-2"></i>
-                        Search Results for "{{ query }}" ({{ results|length }} found)
-                    </h4>
-                    
-                    <!-- Desktop Table View -->
-                    <div class="d-none d-md-block">
-                        <div class="table-responsive">
-                            <table class="table table-hover">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">
-                                            <i class="fas fa-user me-2"></i>Name
-                                        </th>
-                                        <th scope="col">
-                                            <i class="fas fa-phone me-2"></i>Phone
-                                        </th>
-                                        <th scope="col">
-                                            <i class="fas fa-envelope me-2"></i>Email
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for contact in results %}
-                                    <tr>
-                                        <td>
-                                            <strong>{{ contact.Name }}</strong>
-                                        </td>
-                                        <td>
-                                            <a href="tel:{{ contact.Phone }}" class="text-decoration-none">
-                                                {{ contact.Phone }}
-                                            </a>
-                                        </td>
-                                        <td>
-                                            <a href="mailto:{{ contact.Email }}" class="text-decoration-none">
-                                                {{ contact.Email }}
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
+        {% if results %}
+            <div class="glass-card p-4 mb-4">
+                <h4 class="mb-4 text-white glow-text">
+                    <i class="fas fa-list me-2 animated-icon"></i>
+                    Search Results for "{{ query }}" ({{ results|length }} found)
+                </h4>
+                
+                <!-- Desktop Table View -->
+                <div class="d-none d-md-block">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">
+                                        <i class="fas fa-user me-2"></i>Name
+                                    </th>
+                                    <th scope="col">
+                                        <i class="fas fa-phone me-2"></i>Phone
+                                    </th>
+                                    <th scope="col">
+                                        <i class="fas fa-envelope me-2"></i>Email
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for contact in results %}
+                                <tr>
+                                    <td>
+                                        <strong class="text-white">{{ contact.Name }}</strong>
+                                    </td>
+                                    <td>
+                                        <a href="tel:{{ contact.Phone }}" class="text-decoration-none text-info">
+                                            <i class="fas fa-phone me-1"></i>{{ contact.Phone }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a href="mailto:{{ contact.Email }}" class="text-decoration-none text-info">
+                                            <i class="fas fa-envelope me-1"></i>{{ contact.Email }}
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Mobile Card View -->
+                <div class="d-md-none">
+                    {% for contact in results %}
+                    <div class="contact-card mb-4">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-white glow-text mb-3">
+                                <i class="fas fa-user me-2"></i>
+                                {{ contact.Name }}
+                            </h5>
+                            <p class="card-text mb-3">
+                                <i class="fas fa-phone me-2 text-primary"></i>
+                                <a href="tel:{{ contact.Phone }}" class="text-decoration-none text-info">
+                                    {{ contact.Phone }}
+                                </a>
+                            </p>
+                            <p class="card-text">
+                                <i class="fas fa-envelope me-2 text-primary"></i>
+                                <a href="mailto:{{ contact.Email }}" class="text-decoration-none text-info">
+                                    {{ contact.Email }}
+                                </a>
+                            </p>
                         </div>
                     </div>
-                    
-                    <!-- Mobile Card View -->
-                    <div class="d-md-none">
-                        {% for contact in results %}
-                        <div class="card mb-3 contact-card">
-                            <div class="card-body">
-                                <h5 class="card-title">
-                                    <i class="fas fa-user me-2"></i>
-                                    {{ contact.Name }}
-                                </h5>
-                                <p class="card-text mb-2">
-                                    <i class="fas fa-phone me-2"></i>
-                                    <a href="tel:{{ contact.Phone }}" class="text-decoration-none">
-                                        {{ contact.Phone }}
-                                    </a>
-                                </p>
-                                <p class="card-text">
-                                    <i class="fas fa-envelope me-2"></i>
-                                    <a href="mailto:{{ contact.Email }}" class="text-decoration-none">
-                                        {{ contact.Email }}
-                                    </a>
-                                </p>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                    {% endfor %}
+                </div>
             </div>
-        </div>
+        {% endif %}
     {% endif %}
 
     <!-- Quick Actions -->
     <div class="text-center mt-4">
-        <a href="{{ url_for('index') }}" class="btn btn-secondary me-2">
-            <i class="fas fa-list me-2"></i>
-            View All Contacts
-        </a>
-        <a href="{{ url_for('add_contact') }}" class="btn btn-primary">
-            <i class="fas fa-plus me-2"></i>
-            Add New Contact
-        </a>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('index') }}" class="btn btn-glass">
+                <i class="fas fa-list me-2"></i>
+                View All Contacts
+            </a>
+            <a href="{{ url_for('add_contact') }}" class="btn btn-glass">
+                <i class="fas fa-plus me-2"></i>
+                Add New Contact
+            </a>
+        </div>
     </div>
 
     <!-- Search Tips -->
     {% if not query %}
     <div class="row justify-content-center mt-4">
         <div class="col-md-8 col-lg-6">
-            <div class="alert alert-info">
-                <h6 class="alert-heading">
+            <div class="glass-card p-4">
+                <h6 class="text-white glow-text mb-3">
                     <i class="fas fa-lightbulb me-2"></i>
                     Search Tips
                 </h6>
-                <ul class="mb-0">
+                <ul class="text-light mb-0">
                     <li>You can search using partial names</li>
                     <li>Search is not case-sensitive</li>
                     <li>Try searching for first name or last name</li>

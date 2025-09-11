@@ -3,13 +3,12 @@ import csv
 import logging
 from flask import Flask, render_template, request, redirect, url_for, flash
 
-# Configure logging for debugging
+
 logging.basicConfig(level=logging.DEBUG)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "dev_secret_key_for_contact_book")
 
-# CSV file path
 CSV_FILE = 'contacts.csv'
 
 def initialize_csv():
